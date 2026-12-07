@@ -1,0 +1,19 @@
+apiVersion: awx.ansible.com/v1beta1
+kind: AWX
+
+metadata:
+  name: awx
+  namespace: awx
+
+spec:
+  service_type: nodeport
+  nodeport_port: 32000
+
+  projects_persistence: true
+  projects_storage_size: 8Gi
+  projects_storage_access_mode: ReadWriteOnce
+
+  postgres_storage_class: local-path
+  postgres_storage_requirements:
+    requests:
+      storage: 8Gi
